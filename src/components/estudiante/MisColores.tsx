@@ -43,8 +43,6 @@ const LETRAS: {
 
 const tarjeta =
   "group min-w-0 rounded-2xl border-2 border-alumno-borde-campo bg-alumno-superficie";
-const selector =
-  "flex min-h-14 cursor-pointer list-none flex-wrap items-center justify-between gap-2 rounded-xl p-4 font-bold text-alumno-texto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alumno-primario";
 
 export default function MisColores() {
   const tema = useTema();
@@ -85,8 +83,6 @@ export default function MisColores() {
     return <p className="text-xl text-alumno-texto-suave">Cargando…</p>;
   }
 
-  const nombrePaleta = PALETAS.find((opcion) => opcion.id === paleta)?.nombre;
-  const nombreLetra = LETRAS.find((opcion) => opcion.id === letra)?.nombre;
   const hayCambios = paleta !== tema.paletaColor || letra !== tema.escalaLetra;
 
   async function guardar() {
@@ -104,7 +100,7 @@ export default function MisColores() {
       <header className="flex flex-col gap-3">
         <Link
           href="/hoy"
-          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg px-2 font-bold text-alumno-primario underline focus-visible:outline-2 focus-visible:outline-alumno-primario"
+          className="inline-flex min-h-12 w-fit items-center gap-2 rounded-lg px-2 text-lg font-bold text-alumno-primario underline focus-visible:outline-2 focus-visible:outline-alumno-primario"
         >
           <IconoAccion nombre="volver" /> Volver a hoy
         </Link>
@@ -114,17 +110,11 @@ export default function MisColores() {
 
       <div className="grid w-full max-w-2xl items-start gap-4">
         {tema.permiteCambiarColores && <>
-        <details className={tarjeta}>
-          <summary className={selector}>
-            <span className="flex items-center gap-2"><IconoAccion nombre="imagen" /> Colores</span>
-            <span className="text-sm font-normal text-alumno-texto-suave">
-              {nombrePaleta}
-            </span>
-            <span aria-hidden="true" className="group-open:rotate-180">
-              ⌄
-            </span>
-          </summary>
-          <div className="grid gap-3 p-3 sm:grid-cols-2">
+        <section aria-labelledby="preferencias-colores" className="flex flex-col gap-3">
+          <h2 id="preferencias-colores" className="flex items-center gap-2 text-2xl font-bold text-alumno-texto">
+            <IconoAccion nombre="imagen" /> Colores
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2">
             {PALETAS.map((p) => {
               const elegida = paleta === p.id;
               return (
@@ -137,10 +127,10 @@ export default function MisColores() {
                     setPaleta(p.id);
                     setEstado("");
                   }}
-                  className={`flex min-w-0 flex-col gap-3 rounded-2xl border-4 p-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alumno-primario ${
+                  className={`flex min-h-52 min-w-0 flex-col gap-3 rounded-2xl border-4 p-4 text-left text-lg transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alumno-primario ${
                     elegida
-                      ? "border-alumno-primario bg-alumno-superficie-hecha"
-                      : "border-alumno-borde-campo bg-alumno-superficie hover:bg-alumno-superficie-hecha"
+                      ? "border-alumno-primario bg-alumno-primario text-alumno-sobre-primario"
+                      : "border-alumno-borde-campo bg-alumno-superficie text-alumno-texto hover:bg-alumno-superficie-hecha"
                   }`}
                 >
                   {/* Muestra de la paleta con sus propios colores */}
@@ -163,27 +153,24 @@ export default function MisColores() {
                       </span>
                     </span>
                   </TemaProvider>
-                  <span className="text-xl font-bold text-alumno-texto">
+                  <span className="text-xl font-bold">
                     {p.nombre}
                   </span>
-                  <span className="text-alumno-texto-suave">{p.detalle}</span>
+                  <span className={elegida ? "" : "text-alumno-texto-suave"}>{p.detalle}</span>
+                  {elegida && (
+                    <span className="font-bold">✓ Seleccionado</span>
+                  )}
                 </button>
               );
             })}
           </div>
-        </details>
+        </section>
 
-        <details className={tarjeta}>
-          <summary className={selector}>
-            <span className="flex items-center gap-2"><IconoAccion nombre="texto" /> Tamaño de letra</span>
-            <span className="text-sm font-normal text-alumno-texto-suave">
-              {nombreLetra}
-            </span>
-            <span aria-hidden="true" className="group-open:rotate-180">
-              ⌄
-            </span>
-          </summary>
-          <div className="grid gap-3 p-3 sm:grid-cols-3">
+        <section aria-labelledby="preferencias-letra" className="flex flex-col gap-3">
+          <h2 id="preferencias-letra" className="flex items-center gap-2 text-2xl font-bold text-alumno-texto">
+            <IconoAccion nombre="texto" /> Tamaño de letra
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-3">
             {LETRAS.map((l) => {
               const elegida = letra === l.id;
               return (
@@ -196,30 +183,33 @@ export default function MisColores() {
                     setLetra(l.id);
                     setEstado("");
                   }}
-                  className={`flex min-w-0 flex-col items-center gap-1 rounded-2xl border-4 p-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alumno-primario ${
+                  className={`flex min-h-32 min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border-4 p-4 text-lg transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alumno-primario ${
                     elegida
-                      ? "border-alumno-primario bg-alumno-superficie-hecha"
-                      : "border-alumno-borde-campo bg-alumno-superficie hover:bg-alumno-superficie-hecha"
+                      ? "border-alumno-primario bg-alumno-primario text-alumno-sobre-primario"
+                      : "border-alumno-borde-campo bg-alumno-superficie text-alumno-texto hover:bg-alumno-superficie-hecha"
                   }`}
                 >
-                  <span className={`${l.muestra} font-bold text-alumno-texto`}>
+                  <span className={`${l.muestra} font-bold`}>
                     Aa
                   </span>
-                  <span className="break-words text-base font-bold text-alumno-texto">
+                  <span className="break-words text-lg font-bold">
                     {l.nombre}
                   </span>
-                  <span className="text-alumno-texto-suave">
+                  <span className={elegida ? "" : "text-alumno-texto-suave"}>
                     {l.porcentaje}
                   </span>
+                  {elegida && (
+                    <span className="font-bold">✓ Seleccionado</span>
+                  )}
                 </button>
               );
             })}
           </div>
-        </details>
+        </section>
 
         </>}
         <section className={`${tarjeta} p-4`}>
-          <label className="flex min-h-12 cursor-pointer flex-wrap items-center gap-3 font-bold text-alumno-texto">
+          <label className="flex min-h-12 cursor-pointer flex-wrap items-center gap-3 text-lg font-bold text-alumno-texto">
             <IconoAccion nombre="reloj" />
             Mostrar cuenta atrás
             <input type="checkbox" className="ms-auto size-6 accent-alumno-primario"
@@ -245,7 +235,7 @@ export default function MisColores() {
           type="button"
           onClick={guardar}
           disabled={!hayCambios || estado === "guardando"}
-          className="flex min-h-16 items-center gap-3 rounded-2xl bg-alumno-primario px-4 sm:px-8 text-lg font-bold text-alumno-sobre-primario hover:bg-alumno-primario-hover disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex min-h-16 items-center gap-3 rounded-2xl bg-alumno-primario px-6 text-xl font-bold text-alumno-sobre-primario hover:bg-alumno-primario-hover disabled:cursor-not-allowed disabled:opacity-50 sm:px-8"
         >
           <IconoAccion nombre="guardar" />
           {estado === "guardando" ? "Guardando…" : "Guardar"}

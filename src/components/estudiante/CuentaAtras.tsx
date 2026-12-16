@@ -16,7 +16,13 @@ export default function CuentaAtras({ fin }: { fin: number }) {
 
   if (ahora === undefined) return null;
   const segundos = Math.max(0, Math.ceil((fin - ahora) / 1000));
-  const tiempo = `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, "0")}`;
+  const horas = Math.floor(segundos / 3600);
+  const minutos = Math.floor((segundos % 3600) / 60);
+  const restoSegundos = segundos % 60;
+  const tiempo =
+    horas > 0
+      ? `${String(horas).padStart(2, "0")}:${String(minutos).padStart(2, "0")}:${String(restoSegundos).padStart(2, "0")}`
+      : `${String(minutos).padStart(2, "0")}:${String(restoSegundos).padStart(2, "0")}`;
   return (
     <p className="inline-flex items-center gap-2 font-bold text-alumno-texto" role="timer">
       <IconoAccion nombre="reloj" />
