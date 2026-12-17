@@ -83,7 +83,7 @@ export default function CelebrationOverlay({
       >
         <div className="mb-4 flex justify-start">
           <button
-            className="inline-flex min-h-12 items-center gap-3 rounded-2xl bg-alumno-primario px-4 text-base font-bold text-alumno-sobre-primario transition hover:bg-alumno-primario-hover focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
+            className="inline-flex min-h-16 items-center gap-3 rounded-2xl bg-alumno-primario px-6 text-xl font-bold text-alumno-sobre-primario transition hover:bg-alumno-primario-hover focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
             onClick={onDismiss}
             ref={returnButtonRef}
             type="button"
@@ -181,7 +181,7 @@ export default function CelebrationOverlay({
                     <p className="text-lg font-bold text-alumno-texto sm:text-xl">
                       {next.title}
                     </p>
-                    <span className="shrink-0 rounded-full bg-alumno-acento px-2.5 py-0.5 text-sm font-bold text-alumno-texto">
+                    <span className="shrink-0 rounded-full bg-alumno-acento px-3 py-1 text-base font-bold text-alumno-texto">
                       Siguiente
                     </span>
                   </div>

@@ -91,7 +91,7 @@ export default function SelectorPictograma({
           <button
             type="button"
             onClick={cerrar}
-            className="min-h-11 rounded-boton px-3 font-bold text-panel-primario hover:bg-panel-primario-suave"
+            className="min-h-14 rounded-boton px-3 font-bold text-panel-primario hover:bg-panel-primario-suave"
           >
             Cerrar
           </button>
@@ -104,7 +104,7 @@ export default function SelectorPictograma({
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
             placeholder="Por ejemplo: comedor, música, lavarse"
-            className="min-h-11 rounded-boton border border-panel-borde-campo px-3"
+            className="min-h-14 rounded-boton border border-panel-borde-campo px-3"
           />
         </label>
         <p className="text-sm text-texto-suave" aria-live="polite">

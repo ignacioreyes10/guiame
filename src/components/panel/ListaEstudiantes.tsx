@@ -64,26 +64,36 @@ export default function ListaEstudiantes({ estudiantes }: { estudiantes: Estudia
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
             placeholder="Por ejemplo: Lucía"
-            className="min-h-11 rounded-boton border border-panel-borde-campo bg-white px-3"
+            className="min-h-14 rounded-boton border border-panel-borde-campo bg-white px-3"
           />
         </label>
 
+        {/* GM-94 · Las clases se ven como botones, sin desplegable. */}
         {variasClases && (
-          <label className="flex flex-col gap-1">
-            <span className="text-sm font-bold text-texto">Clase</span>
-            <select
-              value={clase}
-              onChange={(e) => setClase(e.target.value)}
-              className="min-h-11 rounded-boton border border-panel-borde-campo bg-white px-3"
-            >
-              <option value={TODAS}>Todas las clases</option>
-              {clases.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div role="group" aria-labelledby="filtro-clase" className="flex flex-col gap-1">
+            <span id="filtro-clase" className="text-base font-bold text-texto">Clase</span>
+            <div className="flex flex-wrap gap-2">
+              {[TODAS, ...clases].map((c) => {
+                const elegida = clase === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-pressed={elegida}
+                    onClick={() => setClase(c)}
+                    className={`min-h-14 rounded-boton border-2 px-4 text-lg font-bold ${
+                      elegida
+                        ? "border-panel-primario bg-panel-primario text-white"
+                        : "border-panel-borde bg-white text-texto hover:bg-panel-fondo"
+                    }`}
+                  >
+                    {elegida && <span aria-hidden="true">✓ </span>}
+                    {c === TODAS ? "Todas" : c}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         )}
 
         <button
@@ -91,7 +101,7 @@ export default function ListaEstudiantes({ estudiantes }: { estudiantes: Estudia
           aria-pressed={soloRetraso}
           onClick={() => setSoloRetraso((v) => !v)}
           disabled={conRetraso === 0 && !soloRetraso}
-          className={`min-h-11 rounded-boton border-2 px-4 font-bold disabled:opacity-50 ${
+          className={`min-h-14 rounded-boton border-2 px-4 font-bold disabled:opacity-50 ${
             soloRetraso
               ? "border-alerta bg-alerta-suave text-alerta"
               : "border-panel-borde bg-white text-texto hover:bg-panel-fondo"
@@ -105,7 +115,7 @@ export default function ListaEstudiantes({ estudiantes }: { estudiantes: Estudia
           <button
             type="button"
             onClick={quitarFiltros}
-            className="min-h-11 rounded-boton px-3 font-bold text-panel-primario underline underline-offset-2 hover:bg-panel-primario-suave"
+            className="min-h-14 rounded-boton px-3 font-bold text-panel-primario underline underline-offset-2 hover:bg-panel-primario-suave"
           >
             Quitar filtros
           </button>
@@ -124,7 +134,7 @@ export default function ListaEstudiantes({ estudiantes }: { estudiantes: Estudia
           <button
             type="button"
             onClick={quitarFiltros}
-            className="min-h-11 rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
+            className="min-h-14 rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
           >
             Quitar filtros
           </button>

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useQuery } from "convex/react";
+import { useState } from "react";
+import { useConvexAuth, useQuery } from "convex/react";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { api } from "convex/_generated/api";
 import {
@@ -32,8 +33,14 @@ export default function PanelShell({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
   const router = useRouter();
   const { signOut } = useAuthActions();
-  const usuario = useQuery(api.users.currentUser, {});
-  const clases = useQuery(api.panel.misClases, {});
+  const { isAuthenticated } = useConvexAuth();
+  // Al cerrar sesión se deja de pintar el contenido antes de salir: si no,
+  // sus consultas se repetían sin usuario, lanzaban «No autorizado» y el
+  // navegador mostraba una página de error en vez de /login.
+  const [saliendo, setSaliendo] = useState(false);
+  const conSesion = isAuthenticated && !saliendo;
+  const usuario = useQuery(api.users.currentUser, conSesion ? {} : "skip");
+  const clases = useQuery(api.panel.misClases, conSesion ? {} : "skip");
   const clase =
     clases && clases.length > 0
       ? new Intl.ListFormat("es", { type: "conjunction" }).format(clases)
@@ -50,6 +57,7 @@ export default function PanelShell({ children }: { children: React.ReactNode }) 
     .join("");
 
   async function cerrarSesion() {
+    setSaliendo(true);
     await signOut();
     router.push("/login");
   }
@@ -76,7 +84,7 @@ export default function PanelShell({ children }: { children: React.ReactNode }) 
                   <Link
                     href={href}
                     aria-current={activo ? "page" : undefined}
-                    className={`flex min-h-11 items-center gap-3 rounded-boton px-3 font-medium transition-colors ${
+                    className={`flex min-h-14 items-center gap-3 rounded-boton px-3 font-medium transition-colors ${
                       activo
                         ? "bg-panel-primario-suave text-panel-primario"
                         : "text-texto hover:bg-panel-fondo"
@@ -107,7 +115,7 @@ export default function PanelShell({ children }: { children: React.ReactNode }) 
           <button
             type="button"
             onClick={cerrarSesion}
-            className="flex min-h-11 items-center gap-3 rounded-boton px-3 font-medium text-texto transition-colors hover:bg-panel-fondo"
+            className="flex min-h-14 items-center gap-3 rounded-boton px-3 font-medium text-texto transition-colors hover:bg-panel-fondo"
           >
             <IconoSalir className="h-5 w-5" />
             Cerrar sesión
@@ -115,7 +123,15 @@ export default function PanelShell({ children }: { children: React.ReactNode }) 
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 px-4 py-6 md:px-10 md:py-8">{children}</main>
+      <main className="min-w-0 flex-1 px-4 py-6 md:px-10 md:py-8">
+        {conSesion ? (
+          children
+        ) : (
+          <p role="status" className="text-lg text-texto-suave">
+            {saliendo ? "Cerrando sesión…" : "Cargando…"}
+          </p>
+        )}
+      </main>
     </div>
   );
 }

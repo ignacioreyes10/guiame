@@ -34,7 +34,7 @@ export default function MisEstudiantesConectado() {
         </div>
         <Link
           href="/panel/actividades/nueva"
-          className="flex min-h-11 items-center gap-2 rounded-boton bg-panel-primario px-4 font-semibold text-white transition-colors hover:bg-panel-primario-hover"
+          className="flex min-h-14 items-center gap-2 rounded-boton bg-panel-primario px-4 font-semibold text-white transition-colors hover:bg-panel-primario-hover"
         >
           <IconoMas className="h-5 w-5" />
           Nueva actividad

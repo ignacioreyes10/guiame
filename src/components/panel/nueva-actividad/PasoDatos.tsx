@@ -48,7 +48,7 @@ export default function PasoDatos({
           placeholder="Por ejemplo: Taller de cocina"
           aria-invalid={Boolean(errores.titulo)}
           aria-describedby={errores.titulo ? "error-titulo" : undefined}
-          className="min-h-11 rounded-boton border border-panel-borde-campo px-3"
+          className="min-h-14 rounded-boton border border-panel-borde-campo px-3"
         />
         <MensajeError id="error-titulo" texto={errores.titulo} />
       </div>
@@ -70,7 +70,7 @@ export default function PasoDatos({
             type="button"
             onClick={abrirSelector}
             aria-describedby={errores.pictograma ? "error-pictograma" : undefined}
-            className="min-h-11 rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
+            className="min-h-14 rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
           >
             {pictograma ? "Cambiar" : "Elegir pictograma"}
           </button>
@@ -86,7 +86,7 @@ export default function PasoDatos({
             return (
               <label
                 key={t.valor}
-                className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 px-4 font-bold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-panel-primario ${
+                className={`flex min-h-14 cursor-pointer items-center gap-2 rounded-full border-2 px-4 font-bold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-panel-primario ${
                   elegido
                     ? "border-panel-primario bg-panel-primario-suave text-panel-primario"
                     : "border-panel-borde text-texto"
@@ -124,7 +124,7 @@ export default function PasoDatos({
               onChange={(e) => cambiar({ fecha: e.target.value })}
               aria-invalid={Boolean(errores.fecha)}
               aria-describedby={errores.fecha ? "error-fecha" : undefined}
-              className="min-h-11 rounded-boton border border-panel-borde-campo px-3"
+              className="min-h-14 rounded-boton border border-panel-borde-campo px-3"
             />
             <MensajeError id="error-fecha" texto={errores.fecha} />
           </div>
@@ -139,7 +139,7 @@ export default function PasoDatos({
               onChange={(e) => cambiar({ inicio: e.target.value })}
               aria-invalid={Boolean(errores.inicio)}
               aria-describedby={errores.inicio ? "error-inicio" : undefined}
-              className="min-h-11 rounded-boton border border-panel-borde-campo px-3"
+              className="min-h-14 rounded-boton border border-panel-borde-campo px-3"
             />
             <MensajeError id="error-inicio" texto={errores.inicio} />
           </div>
@@ -154,7 +154,7 @@ export default function PasoDatos({
               onChange={(e) => cambiar({ fin: e.target.value })}
               aria-invalid={Boolean(errores.fin)}
               aria-describedby={errores.fin ? "error-fin" : undefined}
-              className="min-h-11 rounded-boton border border-panel-borde-campo px-3"
+              className="min-h-14 rounded-boton border border-panel-borde-campo px-3"
             />
             <MensajeError id="error-fin" texto={errores.fin} />
           </div>

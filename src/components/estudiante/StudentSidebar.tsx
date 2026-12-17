@@ -90,7 +90,7 @@ export default function StudentSidebar() {
     <aside className="flex h-full min-h-0 w-[84px] shrink-0 flex-col overflow-y-auto bg-alumno-lateral px-1.5 py-3 sm:w-[198px] sm:px-3 sm:py-5">
       <Link
         aria-label="GuiaMe, ir a Hoy"
-        className="mb-7 flex min-h-12 items-center justify-center gap-3 px-2"
+        className="mb-7 flex min-h-16 items-center justify-center gap-3 px-2"
         href="/hoy"
       >
         <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-alumno-primario text-alumno-sobre-primario">
@@ -117,7 +117,7 @@ export default function StudentSidebar() {
                 <Link
                   aria-label={item.label}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl border-l-4 px-0.5 py-2 text-center text-xs sm:min-h-[92px] sm:gap-2 sm:px-2 sm:py-3 sm:text-base font-bold leading-tight transition-colors ${
+                  className={`flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl border-l-4 px-0.5 py-2 text-center text-xs sm:min-h-[92px] sm:gap-2 sm:px-2 sm:py-3 sm:text-lg font-bold leading-tight transition-colors ${
                     active
                       ? "border-alumno-acento bg-alumno-primario text-alumno-sobre-primario"
                       : "border-transparent text-alumno-texto-secundario hover:bg-alumno-superficie-hecha"
@@ -143,7 +143,7 @@ export default function StudentSidebar() {
           CEE Fundación Purísima Concepción
         </p>
         <button
-          className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-alumno-borde-campo px-2 text-base font-bold text-alumno-texto-secundario transition-colors hover:bg-alumno-superficie-hecha focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
+          className="flex min-h-16 w-full items-center justify-center gap-2 rounded-2xl border-2 border-alumno-borde-campo px-2 text-base font-bold sm:text-lg text-alumno-texto-secundario transition-colors hover:bg-alumno-superficie-hecha focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
           onClick={cerrarSesion}
           type="button"
         >

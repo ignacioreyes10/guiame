@@ -55,7 +55,7 @@ export default function PasoParaQuien({
         <button
           type="button"
           onClick={() => cambiar({ estudiantes: todos ? [] : estudiantes.map((e) => e.id) })}
-          className="min-h-11 w-fit rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
+          className="min-h-14 w-fit rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
         >
           {todos ? "Quitar a toda la clase" : "Elegir a toda la clase"}
         </button>

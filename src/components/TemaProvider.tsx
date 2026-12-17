@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, type ReactNode } from "react";
-import { useQuery } from "convex/react";
+import { useConvexAuth, useQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import { api } from "convex/_generated/api";
 
@@ -71,9 +71,12 @@ export default function TemaProvider({
   /** No cambia el tamaño de letra de toda la página (para el panel). */
   soloVistaPrevia?: boolean;
 }) {
+  // Solo con sesión: al cerrar sesión la consulta se repetía sin usuario y
+  // lanzaba «No autorizado», que dejaba una pantalla de error.
+  const { isAuthenticated } = useConvexAuth();
   const desdeServidor = useQuery(
     api.configuracionesVisuales.miConfiguracion,
-    configuracion !== undefined ? "skip" : {},
+    configuracion !== undefined || !isAuthenticated ? "skip" : {},
   );
 
   const fuente = configuracion !== undefined ? configuracion : desdeServidor;

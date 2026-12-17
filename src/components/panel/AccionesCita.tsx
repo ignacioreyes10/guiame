@@ -7,7 +7,7 @@ import type { AgendaDelServidor } from "./conexion";
 import { epochEnMadrid, horaEnMadrid } from "./fechas";
 import EditarContenidoActividad from "./EditarContenidoActividad";
 
-const boton = "min-h-11 rounded-boton border border-panel-borde px-3 font-bold text-panel-primario";
+const boton = "min-h-14 rounded-boton border border-panel-borde px-3 font-bold text-panel-primario";
 
 export default function AccionesCita({ cita, fecha }: {
   cita: AgendaDelServidor["actividades"][number];

@@ -118,13 +118,13 @@ export default function AgendaEstudiante({
         <div className="flex flex-wrap gap-3">
           <Link
             href={`/panel/estudiantes/${estudiante.id}/ajustes`}
-            className="flex min-h-11 items-center rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario transition-colors hover:bg-panel-primario-suave"
+            className="flex min-h-14 items-center rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario transition-colors hover:bg-panel-primario-suave"
           >
             Ajustes de {estudiante.nombre}
           </Link>
           <Link
             href={`/panel/actividades/nueva?estudiante=${estudiante.id}&fecha=${fecha}`}
-            className="flex min-h-11 items-center gap-2 rounded-boton bg-panel-primario px-4 font-bold text-white transition-colors hover:bg-panel-primario-hover"
+            className="flex min-h-14 items-center gap-2 rounded-boton bg-panel-primario px-4 font-bold text-white transition-colors hover:bg-panel-primario-hover"
           >
             <IconoMas className="h-5 w-5" />
             Añadir actividad
@@ -163,7 +163,7 @@ export default function AgendaEstudiante({
               type="button"
               aria-pressed={franja === f}
               onClick={() => setFranja(f)}
-              className={`min-h-11 rounded-full px-5 font-bold transition-colors ${
+              className={`min-h-14 rounded-full px-5 font-bold transition-colors ${
                 franja === f ? "bg-panel-primario text-white" : "text-texto-secundario"
               }`}
             >

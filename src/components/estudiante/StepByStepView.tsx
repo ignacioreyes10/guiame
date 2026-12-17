@@ -111,7 +111,7 @@ function VideoPlaceholder({ src }: { src: string | null }) {
         width={64}
       />
       <p className="text-lg font-bold">Vídeo no disponible</p>
-      <p className="mt-2 text-sm text-alumno-sobre-primario/75">
+      <p className="mt-2 text-base text-alumno-sobre-primario/75">
         Aún no se ha añadido un vídeo para este paso.
       </p>
     </div>
@@ -190,12 +190,12 @@ function AudioPlayer({ text, src }: { text: string; src: string | null }) {
             ),
           )}
         </div>
-        <span className="shrink-0 text-sm font-bold text-alumno-texto-secundario">
+        <span className="shrink-0 text-base font-bold text-alumno-texto-secundario">
           {isSpeaking ? "Reproduciendo" : "Audio"}
         </span>
         </div>
       )}
-      <p className="mt-3 text-center text-sm text-alumno-texto-suave">
+      <p className="mt-3 text-center text-lg text-alumno-texto-suave">
         {src
           ? "Escucha el audio de este paso."
           : isSpeaking
@@ -203,7 +203,7 @@ function AudioPlayer({ text, src }: { text: string; src: string | null }) {
             : "Pulsa el altavoz para escuchar."}
       </p>
       {!src && audioError && (
-        <p className="mt-2 text-center text-sm font-semibold text-alerta" role="alert">
+        <p className="mt-2 text-center text-lg font-semibold text-alerta" role="alert">
           {audioError}
         </p>
       )}
@@ -336,7 +336,7 @@ export default function StepByStepView({
           {unavailableMessage}
         </p>
         <Link
-          className="rounded-xl bg-alumno-primario px-6 py-3 font-bold text-alumno-sobre-primario"
+          className="inline-flex min-h-16 items-center gap-2 rounded-xl bg-alumno-primario px-6 text-xl font-bold text-alumno-sobre-primario"
           href="/hoy"
         >
           <IconoAccion nombre="volver" /> Volver a hoy
@@ -349,7 +349,7 @@ export default function StepByStepView({
       <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-alumno-fondo px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
         <header className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[1fr_minmax(0,2fr)_1fr]">
           <Link
-            className="inline-flex min-h-12 w-fit items-center gap-2 rounded-xl border-2 border-alumno-borde bg-alumno-superficie px-3 text-sm font-bold text-alumno-texto hover:border-alumno-primario focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 sm:px-5 sm:text-base"
+            className="col-start-1 row-start-1 inline-flex min-h-16 w-fit items-center gap-2 rounded-xl border-2 border-alumno-borde bg-alumno-superficie px-4 text-lg font-bold text-alumno-texto hover:border-alumno-primario focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 sm:px-5 sm:text-xl"
             href="/hoy"
           >
             <span aria-hidden="true" className="text-2xl leading-none">
@@ -358,11 +358,12 @@ export default function StepByStepView({
             Volver a hoy
           </Link>
 
-          <div className="col-span-2 row-start-2 text-center sm:col-span-1 sm:row-start-1">
+          {/* Columna explícita: sin ella, la rejilla coloca el título antes que «Volver a hoy». */}
+          <div className="col-span-2 row-start-2 text-center sm:col-span-1 sm:col-start-2 sm:row-start-1">
             <h1 className="text-lg font-extrabold leading-tight text-alumno-texto sm:text-2xl">
               {activityTitle}
             </h1>
-            <p className="text-sm text-alumno-texto-suave sm:text-base">
+            <p className="text-base text-alumno-texto-suave sm:text-lg">
               {schedule}
             </p>
             {mostrarCuentaAtras && detail?.hInicioReal !== undefined && detail.hFinReal === undefined && (
@@ -370,7 +371,7 @@ export default function StepByStepView({
             )}
           </div>
 
-          <span className="justify-self-end rounded-xl bg-alumno-acento/20 px-3 py-3 text-sm font-extrabold text-alumno-texto sm:px-5 sm:text-base">
+          <span className="col-start-2 row-start-1 justify-self-end whitespace-nowrap rounded-xl bg-alumno-acento/20 px-3 py-3 text-base font-extrabold text-alumno-texto sm:col-start-3 sm:px-5 sm:text-xl">
             Paso {stepNumber} de {totalSteps}
           </span>
         </header>
@@ -426,12 +427,13 @@ export default function StepByStepView({
         </section>
 
         <footer className="flex shrink-0 flex-col gap-3 border-t border-alumno-borde pt-3 lg:flex-row lg:items-end lg:justify-between">
-          <details>
-            <summary className="flex min-h-12 cursor-pointer items-center gap-2 font-bold text-alumno-texto">
+          {/* GM-92 · Los formatos se ven siempre, sin desplegar. */}
+          <div className="flex min-w-0 flex-col gap-2">
+            <p id="formato-de-la-tarea" className="flex items-center gap-2 text-lg font-bold text-alumno-texto">
               <IconoAccion nombre="imagen" /> Cambiar formato
-            </summary>
+            </p>
             <div
-              aria-label="Formato de la tarea"
+              aria-labelledby="formato-de-la-tarea"
               className="grid grid-cols-2 gap-2 sm:grid-cols-4"
               role="group"
             >
@@ -440,7 +442,7 @@ export default function StepByStepView({
                 return (
                   <button
                     aria-pressed={isSelected}
-                    className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 px-3 text-sm font-bold transition focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 sm:min-h-14 sm:px-4 sm:text-base ${
+                    className={`flex min-h-16 items-center justify-center gap-2 rounded-xl border-2 px-3 text-lg font-bold transition focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 sm:px-4 sm:text-xl ${
                       isSelected
                         ? "border-alumno-acento bg-alumno-acento text-alumno-texto"
                         : "border-alumno-primario bg-alumno-superficie text-alumno-primario hover:bg-alumno-superficie-hecha"
@@ -455,12 +457,12 @@ export default function StepByStepView({
                 );
               })}
             </div>
-          </details>
+          </div>
 
           <div className="flex shrink-0 flex-wrap justify-end gap-2 sm:gap-3">
             {stepNumber > 1 && (
               <Link
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-alumno-primario bg-alumno-superficie px-4 text-sm font-bold text-alumno-primario hover:bg-alumno-superficie-hecha focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 sm:min-h-14 sm:px-6 sm:text-base"
+                className="inline-flex min-h-16 items-center justify-center gap-2 rounded-xl border-2 border-alumno-primario bg-alumno-superficie px-5 text-lg font-bold text-alumno-primario hover:bg-alumno-superficie-hecha focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 sm:px-6 sm:text-xl"
                 href={previousStepHref}
               >
                 <IconoAccion nombre="volver" />
@@ -468,7 +470,7 @@ export default function StepByStepView({
               </Link>
             )}
             <button
-              className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold transition focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 sm:min-h-14 sm:px-8 sm:text-base ${
+              className={`inline-flex min-h-16 items-center justify-center gap-2 rounded-xl px-6 text-lg font-bold transition focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 sm:px-8 sm:text-xl ${
                 stepNumber === totalSteps
                   ? "bg-alumno-acento text-alumno-texto hover:bg-alumno-acento/90"
                   : "bg-alumno-primario text-alumno-sobre-primario hover:bg-alumno-primario-hover"
@@ -486,7 +488,7 @@ export default function StepByStepView({
             </button>
           </div>
           {actionError && (
-            <p className="text-sm font-semibold text-alerta" role="alert">
+            <p className="text-lg font-semibold text-alerta" role="alert">
               {actionError}
             </p>
           )}
