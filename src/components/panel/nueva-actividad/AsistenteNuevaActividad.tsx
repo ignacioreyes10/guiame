@@ -211,14 +211,14 @@ export default function AsistenteNuevaActividad({
           {primero && (
             <Link
               href={`/panel/estudiantes/${primero.id}`}
-              className="flex min-h-11 items-center gap-2 rounded-boton bg-panel-primario px-4 font-bold text-white hover:bg-panel-primario-hover"
+              className="flex min-h-14 items-center gap-2 rounded-boton bg-panel-primario px-4 font-bold text-white hover:bg-panel-primario-hover"
             >
               Ver la agenda de {primero.nombre}
             </Link>
           )}
           <Link
             href="/panel"
-            className="flex min-h-11 items-center gap-2 rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
+            className="flex min-h-14 items-center gap-2 rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
           >
             Volver a Mis estudiantes
           </Link>
@@ -307,7 +307,7 @@ export default function AsistenteNuevaActividad({
         {paso === 0 ? (
           <Link
             href="/panel"
-            className="flex min-h-11 items-center gap-2 rounded-boton border-2 border-panel-borde px-4 font-bold text-texto hover:bg-panel-fondo"
+            className="flex min-h-14 items-center gap-2 rounded-boton border-2 border-panel-borde px-4 font-bold text-texto hover:bg-panel-fondo"
           >
             <IconoAccion nombre="cerrar" /> Cancelar
           </Link>
@@ -315,7 +315,7 @@ export default function AsistenteNuevaActividad({
           <button
             type="button"
             onClick={() => setPaso(paso - 1)}
-            className="flex min-h-11 items-center gap-2 rounded-boton border-2 border-panel-borde px-4 font-bold text-texto hover:bg-panel-fondo"
+            className="flex min-h-14 items-center gap-2 rounded-boton border-2 border-panel-borde px-4 font-bold text-texto hover:bg-panel-fondo"
           >
             <IconoAccion nombre="volver" /> Atrás
           </button>
@@ -324,7 +324,7 @@ export default function AsistenteNuevaActividad({
           <button
             type="button"
             onClick={siguiente}
-            className="flex min-h-11 items-center gap-2 rounded-boton bg-panel-primario px-5 font-bold text-white hover:bg-panel-primario-hover"
+            className="flex min-h-14 items-center gap-2 rounded-boton bg-panel-primario px-5 font-bold text-white hover:bg-panel-primario-hover"
           >
             <IconoAccion nombre="continuar" /> Siguiente: {PASOS[paso + 1].toLowerCase()}
           </button>
@@ -333,7 +333,7 @@ export default function AsistenteNuevaActividad({
             type="button"
             onClick={guardar}
             disabled={guardando}
-            className="flex min-h-11 items-center gap-2 rounded-boton bg-panel-primario px-5 font-bold text-white hover:bg-panel-primario-hover disabled:opacity-60"
+            className="flex min-h-14 items-center gap-2 rounded-boton bg-panel-primario px-5 font-bold text-white hover:bg-panel-primario-hover disabled:opacity-60"
           >
             <IconoAccion nombre="guardar" />
             {guardando ? "Guardando…" : editandoId ? "Guardar cambios" : "Guardar actividad"}

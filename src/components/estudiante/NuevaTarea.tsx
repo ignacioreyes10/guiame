@@ -72,20 +72,20 @@ export default function NuevaTarea({
       aria-label="Nueva tarea"
       className="mx-auto grid max-w-2xl gap-4 rounded-2xl border-2 border-alumno-borde-campo bg-alumno-superficie p-4 text-alumno-texto"
     >
-      <h2 className="text-xl font-bold">Nueva tarea</h2>
+      <h2 className="text-2xl font-bold">Nueva tarea</h2>
       <fieldset disabled={guardando} className="grid gap-4">
-        <label className="grid gap-1 font-bold">
+        <label className="grid gap-1 text-xl font-bold">
           Título
           <input
             required
             maxLength={MAX_TITULO_TAREA}
             value={titulo}
             onChange={(event) => { setTitulo(event.target.value); setVerCatalogo(false); }}
-            className="min-h-12 rounded-lg border border-alumno-borde-campo bg-alumno-fondo px-3 font-normal"
+            className="min-h-16 rounded-lg border-2 border-alumno-borde-campo bg-alumno-fondo px-4 text-xl font-normal"
           />
         </label>
         <div className="flex flex-wrap gap-4">
-          <label className="grid gap-1 font-bold">
+          <label className="grid gap-1 text-xl font-bold">
             Fecha
             <input
               type="date"
@@ -93,10 +93,10 @@ export default function NuevaTarea({
               min={hoy}
               value={fecha}
               onChange={(event) => setFecha(event.target.value)}
-              className="min-h-12 rounded-lg border border-alumno-borde-campo bg-alumno-fondo px-3 font-normal"
+              className="min-h-16 rounded-lg border-2 border-alumno-borde-campo bg-alumno-fondo px-4 text-xl font-normal"
             />
           </label>
-          <label className="grid gap-1 font-bold">
+          <label className="grid gap-1 text-xl font-bold">
             Hora
             <input
               type="time"
@@ -104,7 +104,7 @@ export default function NuevaTarea({
               value={hora}
               aria-describedby="duracion-tarea"
               onChange={(event) => setHora(event.target.value)}
-              className="min-h-12 rounded-lg border border-alumno-borde-campo bg-alumno-fondo px-3 font-normal"
+              className="min-h-16 rounded-lg border-2 border-alumno-borde-campo bg-alumno-fondo px-4 text-xl font-normal"
             />
           </label>
         </div>
@@ -112,14 +112,14 @@ export default function NuevaTarea({
           La tarea dura {DURACION_TAREA_PROPIA} minutos. Hora de Madrid.
         </p>
         <fieldset className="grid gap-2">
-          <legend className="mb-2 font-bold">Elige un pictograma</legend>
+          <legend className="mb-2 text-xl font-bold">Elige un pictograma</legend>
           {pictogramas === undefined && (
             <p role="status">Cargando pictogramas…</p>
           )}
           {pictogramas?.length === 0 && <p>No hay pictogramas disponibles.</p>}
           {!!pictogramas?.length && (
             <button type="button" aria-expanded={verCatalogo}
-              className="flex min-h-12 w-fit items-center gap-2 rounded-lg px-2 font-bold text-alumno-primario"
+              className="flex min-h-16 w-fit items-center gap-2 rounded-xl border-2 border-alumno-primario px-4 text-xl font-bold text-alumno-primario"
               onClick={() => setVerCatalogo(!verCatalogo)}>
               <IconoAccion nombre="buscar" />
               {verCatalogo ? "Ver sugerencias" : "Ver todos los pictogramas"}
@@ -132,10 +132,11 @@ export default function NuevaTarea({
             {opciones.map((pictograma) => (
               <label
                 key={pictograma.id}
-                className="flex min-h-14 cursor-pointer items-center gap-2 rounded-lg border border-alumno-borde-campo p-2"
+                className="flex min-h-20 cursor-pointer items-center gap-3 rounded-xl border-2 border-alumno-borde-campo p-2 text-lg font-bold has-[:checked]:border-alumno-primario has-[:checked]:bg-alumno-superficie-hecha"
               >
                 <input
                   type="radio"
+                  className="size-6 shrink-0 accent-alumno-primario"
                   name="pictograma"
                   required
                   checked={imagenId === pictograma.id}
@@ -146,7 +147,7 @@ export default function NuevaTarea({
                   alt=""
                   width={56}
                   height={56}
-                  className="size-12 shrink-0 rounded bg-white object-contain"
+                  className="size-16 shrink-0 rounded bg-white object-contain"
                   unoptimized
                 />
                 {pictograma.nombre}
@@ -164,7 +165,7 @@ export default function NuevaTarea({
         <button
           type="submit"
           disabled={guardando || !pictogramas?.length}
-          className="flex min-h-12 items-center gap-2 rounded-xl bg-alumno-primario px-4 font-bold text-alumno-sobre-primario disabled:opacity-50"
+          className="flex min-h-16 items-center gap-2 rounded-xl bg-alumno-primario px-6 text-xl font-bold text-alumno-sobre-primario disabled:opacity-50"
         >
           <IconoAccion nombre="guardar" />
           {guardando ? "Guardando…" : "Guardar tarea"}
@@ -173,7 +174,7 @@ export default function NuevaTarea({
           type="button"
           disabled={guardando}
           onClick={onCancelar}
-          className="flex min-h-12 items-center gap-2 rounded-xl border border-alumno-borde-campo px-4 font-bold"
+          className="flex min-h-16 items-center gap-2 rounded-xl border-2 border-alumno-borde-campo px-6 text-xl font-bold"
         >
           <IconoAccion nombre="cerrar" /> Cancelar
         </button>

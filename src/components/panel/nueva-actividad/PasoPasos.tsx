@@ -89,7 +89,7 @@ export default function PasoPasos({
                     onChange={(e) => cambiarPaso(paso.id, { texto: e.target.value })}
                     placeholder="Por ejemplo: Lávate las manos"
                     aria-invalid={Boolean(errorTexto)}
-                    className="min-h-11 rounded-boton border border-panel-borde-campo px-3"
+                    className="min-h-14 rounded-boton border border-panel-borde-campo px-3"
                   />
                   {errorTexto && <p className="text-sm font-bold text-alerta">{errorTexto}</p>}
                 </div>
@@ -104,7 +104,7 @@ export default function PasoPasos({
                       onClick={() =>
                         cambiarPaso(paso.id, { medio: m.valor, archivo: undefined })
                       }
-                      className={`min-h-11 rounded-boton border-2 px-4 font-bold ${
+                      className={`min-h-14 rounded-boton border-2 px-4 font-bold ${
                         paso.medio === m.valor
                           ? "border-panel-primario bg-panel-primario-suave text-panel-primario"
                           : "border-panel-borde text-texto"
@@ -130,7 +130,7 @@ export default function PasoPasos({
                       <button
                         type="button"
                         onClick={() => abrirSelectorDePaso(paso.id)}
-                        className="min-h-11 rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
+                        className="min-h-14 rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
                       >
                         {pictograma ? "Cambiar" : "Elegir pictograma"}
                         <span className="sr-only"> del paso {numero}</span>
@@ -144,7 +144,7 @@ export default function PasoPasos({
                           ? `${paso.archivo.name} · ${tamanoLegible(paso.archivo.size)}`
                           : `Sin ${paso.medio === "video" ? "vídeo" : "audio"}`}
                       </span>
-                      <label className="flex min-h-11 cursor-pointer items-center rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-panel-primario">
+                      <label className="flex min-h-14 cursor-pointer items-center rounded-boton border-2 border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-panel-primario">
                         {paso.archivo ? "Cambiar" : `Elegir ${paso.medio === "video" ? "vídeo (MP4)" : "audio (MP3)"}`}
                         <input
                           type="file"
@@ -198,7 +198,7 @@ export default function PasoPasos({
       <button
         type="button"
         onClick={() => cambiar({ pasos: [...pasos, nuevoPaso()] })}
-        className="flex min-h-11 items-center justify-center gap-2 rounded-tarjeta border-2 border-dashed border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
+        className="flex min-h-14 items-center justify-center gap-2 rounded-tarjeta border-2 border-dashed border-panel-primario px-4 font-bold text-panel-primario hover:bg-panel-primario-suave"
       >
         <IconoMas className="h-5 w-5" />
         Añadir paso

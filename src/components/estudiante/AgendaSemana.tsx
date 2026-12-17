@@ -356,7 +356,7 @@ export default function AgendaSemana({
         </button>
       </header>
 
-      <p className="mb-3 shrink-0 text-sm font-medium text-alumno-texto-suave sm:text-base">
+      <p className="mb-3 shrink-0 text-base font-medium text-alumno-texto-suave sm:text-lg">
         Toca un día para verlo entero.
       </p>
 
@@ -396,13 +396,13 @@ export default function AgendaSemana({
                     >
                       {isToday ? "Hoy" : shortWeekday}
                     </p>
-                    <p className="mt-0.5 text-sm font-medium">
+                    <p className="mt-0.5 text-base font-medium">
                       {isToday ? `${shortWeekday} ${dayNumber}` : dayNumber}
                     </p>
                   </div>
 
                   {dayActivities.length === 0 ? (
-                    <p className="mt-2 px-1 text-center text-sm font-medium leading-snug text-alumno-texto-apagado">
+                    <p className="mt-2 px-1 text-center text-base font-medium leading-snug text-alumno-texto-apagado">
                       Sin actividades
                     </p>
                   ) : (
@@ -438,7 +438,7 @@ export default function AgendaSemana({
                                 <ActivityIcon completed={isDone} />
                               )}
                             </span>}
-                            {!mostrarPictograma && <span className="min-w-0 break-words text-sm">{activity.title}</span>}
+                            {!mostrarPictograma && <span className="min-w-0 break-words text-base font-bold">{activity.title}</span>}
                             <span className="text-base font-extrabold tabular-nums text-alumno-texto">
                               {activity.startTimeLabel}
                             </span>

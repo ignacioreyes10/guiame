@@ -10,7 +10,7 @@ import SelectorPictograma, { MiniaturaPictograma } from "./nueva-actividad/Selec
 
 type Contenido = NonNullable<FunctionReturnType<typeof api.actividades.obtenerParaEditar>>;
 const campo = "rounded-boton border border-panel-borde p-2";
-const boton = `${campo} min-h-11 font-bold text-panel-primario`;
+const boton = `${campo} min-h-14 font-bold text-panel-primario`;
 
 function Pictograma({ titulo, id, elegir }: {
   titulo: string;

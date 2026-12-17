@@ -82,7 +82,7 @@ export default function TarjetaEstudiante({
 
       <Link
         href={`/panel/estudiantes/${id}`}
-        className="mt-auto flex min-h-11 items-center justify-center rounded-boton bg-panel-primario px-4 font-semibold text-white transition-colors hover:bg-panel-primario-hover"
+        className="mt-auto flex min-h-14 items-center justify-center rounded-boton bg-panel-primario px-4 font-semibold text-white transition-colors hover:bg-panel-primario-hover"
       >
         Abrir su agenda
         <span className="sr-only"> de {nombreCorto}</span>

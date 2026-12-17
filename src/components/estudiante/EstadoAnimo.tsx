@@ -282,7 +282,7 @@ export default function EstadoAnimo({ fechaHoy }: { fechaHoy: string }) {
             </p>
           )}
           {errorGuardado !== null && (
-            <p className="text-sm font-semibold text-alumno-texto" role="alert">
+            <p className="text-lg font-semibold text-alumno-texto" role="alert">
               {errorGuardado}
             </p>
           )}

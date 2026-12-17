@@ -287,7 +287,7 @@ export default function AgendaHoy({
     <div className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col">
       {configuracion?.permiteCrearTareas && (
         <button
-          className="mb-2 flex min-h-12 shrink-0 items-center gap-2 self-end rounded-xl bg-alumno-primario px-4 font-bold text-alumno-sobre-primario"
+          className="mb-2 flex min-h-16 shrink-0 items-center gap-2 self-end rounded-xl bg-alumno-primario px-5 text-xl font-bold text-alumno-sobre-primario"
           onClick={() => setMostrarNuevaTarea(true)}
           type="button"
         >
@@ -297,13 +297,13 @@ export default function AgendaHoy({
       <div className="mb-2 flex shrink-0 items-center justify-between gap-3">
         <button
           aria-label="Ver el día anterior"
-          className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-alumno-borde bg-alumno-superficie text-alumno-primario transition hover:border-alumno-primario focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
+          className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-alumno-borde bg-alumno-superficie text-alumno-primario transition hover:border-alumno-primario focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
           onClick={() => setFecha((current) => cambiarDia(current, -1))}
           type="button"
         >
           <svg
             aria-hidden="true"
-            className="h-6 w-6"
+            className="h-8 w-8"
             fill="none"
             stroke="currentColor"
             strokeLinecap="round"
@@ -314,18 +314,18 @@ export default function AgendaHoy({
             <path d="m15 18-6-6 6-6" />
           </svg>
         </button>
-        <p aria-live="polite" className="text-center text-lg font-bold text-alumno-texto">
+        <p aria-live="polite" className="text-center text-xl font-bold text-alumno-texto">
           {formatDate(fecha)}
         </p>
         <button
           aria-label="Ver el día siguiente"
-          className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-alumno-borde bg-alumno-superficie text-alumno-primario transition hover:border-alumno-primario focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
+          className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-alumno-borde bg-alumno-superficie text-alumno-primario transition hover:border-alumno-primario focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
           onClick={() => setFecha((current) => cambiarDia(current, 1))}
           type="button"
         >
           <svg
             aria-hidden="true"
-            className="h-6 w-6"
+            className="h-8 w-8"
             fill="none"
             stroke="currentColor"
             strokeLinecap="round"
@@ -404,12 +404,12 @@ export default function AgendaHoy({
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
                   {isCurrent && (
-                    <span className="rounded-full bg-alumno-acento px-2.5 py-0.5 text-xs font-bold text-alumno-sobre-acento">
+                    <span className="rounded-full bg-alumno-acento px-3 py-1 text-base font-bold text-alumno-sobre-acento">
                       En curso
                     </span>
                   )}
                   {isNext && (
-                    <span className="text-sm font-bold text-alumno-texto">
+                    <span className="text-base font-bold text-alumno-texto">
                       Siguiente
                     </span>
                   )}
@@ -433,7 +433,7 @@ export default function AgendaHoy({
               {isCurrent && (
                 <button
                   aria-label={`Continuar ${activity.title}, paso 1`}
-                  className="flex col-span-3 row-start-2 justify-self-end sm:col-span-1 sm:col-start-4 sm:row-start-1 min-h-12 items-center gap-2 rounded-xl bg-alumno-primario px-3 text-base sm:min-h-14 sm:px-5 sm:text-lg font-bold text-alumno-sobre-primario transition hover:bg-alumno-primario-hover focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
+                  className="flex col-span-3 row-start-2 justify-self-end sm:col-span-1 sm:col-start-4 sm:row-start-1 min-h-16 items-center gap-2 rounded-xl bg-alumno-primario px-4 text-lg sm:px-6 sm:text-xl font-bold text-alumno-sobre-primario transition hover:bg-alumno-primario-hover focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
                   onClick={() =>
                     router.push(
                       `/hoy/actividad/${activity.id}/paso/1`,
@@ -447,7 +447,7 @@ export default function AgendaHoy({
               {isNext && (
                 <button
                   aria-label={`Empezar ${activity.title}`}
-                  className="flex col-span-3 row-start-2 justify-self-end sm:col-span-1 sm:col-start-4 sm:row-start-1 min-h-12 items-center gap-2 rounded-xl bg-alumno-primario px-3 text-base sm:min-h-14 sm:px-5 sm:text-lg font-bold text-alumno-sobre-primario transition hover:bg-alumno-primario-hover focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex col-span-3 row-start-2 justify-self-end sm:col-span-1 sm:col-start-4 sm:row-start-1 min-h-16 items-center gap-2 rounded-xl bg-alumno-primario px-4 text-lg sm:px-6 sm:text-xl font-bold text-alumno-sobre-primario transition hover:bg-alumno-primario-hover focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={pendingId === activity.id}
                   onClick={() => startActivity(activity.id)}
                   type="button"
@@ -471,7 +471,7 @@ export default function AgendaHoy({
         >
           <button
             aria-pressed={period === "morning"}
-            className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-2 text-sm sm:min-h-14 sm:min-w-40 sm:px-5 sm:text-lg font-bold transition focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 ${
+            className={`flex min-h-16 flex-1 items-center justify-center gap-2 rounded-xl px-3 text-lg sm:min-w-44 sm:px-6 sm:text-xl font-bold transition focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 ${
               period === "morning"
                 ? "bg-alumno-primario text-alumno-sobre-primario"
                 : "text-alumno-texto-secundario hover:bg-alumno-lateral"
@@ -486,7 +486,7 @@ export default function AgendaHoy({
           </button>
           <button
             aria-pressed={period === "afternoon"}
-            className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-2 text-sm sm:min-h-14 sm:min-w-40 sm:px-5 sm:text-lg font-bold transition focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 ${
+            className={`flex min-h-16 flex-1 items-center justify-center gap-2 rounded-xl px-3 text-lg sm:min-w-44 sm:px-6 sm:text-xl font-bold transition focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 ${
               period === "afternoon"
                 ? "bg-alumno-primario text-alumno-sobre-primario"
                 : "text-alumno-texto-secundario hover:bg-alumno-lateral"

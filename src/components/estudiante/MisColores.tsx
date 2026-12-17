@@ -41,9 +41,6 @@ const LETRAS: {
   { id: "grande", nombre: "Grande", porcentaje: "125 %", muestra: "text-3xl" },
 ];
 
-const tarjeta =
-  "group min-w-0 rounded-2xl border-2 border-alumno-borde-campo bg-alumno-superficie";
-
 export default function MisColores() {
   const tema = useTema();
   const guardarEnServidor = useMutation(
@@ -100,7 +97,7 @@ export default function MisColores() {
       <header className="flex flex-col gap-3">
         <Link
           href="/hoy"
-          className="inline-flex min-h-12 w-fit items-center gap-2 rounded-lg px-2 text-lg font-bold text-alumno-primario underline focus-visible:outline-2 focus-visible:outline-alumno-primario"
+          className="inline-flex min-h-16 w-fit items-center gap-2 rounded-xl border-2 border-alumno-primario px-4 text-xl font-bold text-alumno-primario focus-visible:outline-2 focus-visible:outline-alumno-primario"
         >
           <IconoAccion nombre="volver" /> Volver a hoy
         </Link>
@@ -208,15 +205,46 @@ export default function MisColores() {
         </section>
 
         </>}
-        <section className={`${tarjeta} p-4`}>
-          <label className="flex min-h-12 cursor-pointer flex-wrap items-center gap-3 text-lg font-bold text-alumno-texto">
-            <IconoAccion nombre="reloj" />
-            Mostrar cuenta atrás
-            <input type="checkbox" className="ms-auto size-6 accent-alumno-primario"
-              checked={tema.mostrarCuentaAtras} disabled={relojPendiente}
-              onChange={(event) => void cambiarReloj(event.target.checked)} />
-          </label>
-          <p role="status" className="text-sm text-alumno-texto-suave">{mensajeReloj}</p>
+        {/* GM-91 · Cuenta atrás con dos botones grandes a la vista (Sí / No),
+            como las tarjetas de colores y letra, en lugar de una casilla. */}
+        <section aria-labelledby="preferencias-reloj" className="flex flex-col gap-3">
+          <h2 id="preferencias-reloj" className="flex items-center gap-2 text-2xl font-bold text-alumno-texto">
+            <IconoAccion nombre="reloj" /> Cuenta atrás
+          </h2>
+          <p className="text-lg text-alumno-texto-suave">
+            ¿Quieres ver cuánto tiempo te queda en cada actividad?
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {([
+              { valor: true, nombre: "Sí, quiero verla" },
+              { valor: false, nombre: "No, sin cuenta atrás" },
+            ] as const).map((opcion) => {
+              const elegida = tema.mostrarCuentaAtras === opcion.valor;
+              return (
+                <button
+                  key={String(opcion.valor)}
+                  type="button"
+                  aria-pressed={elegida}
+                  disabled={relojPendiente}
+                  onClick={() => {
+                    if (!elegida) void cambiarReloj(opcion.valor);
+                  }}
+                  className={`flex min-h-32 min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border-4 p-4 text-xl font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alumno-primario disabled:cursor-wait ${
+                    elegida
+                      ? "border-alumno-primario bg-alumno-primario text-alumno-sobre-primario"
+                      : "border-alumno-borde-campo bg-alumno-superficie text-alumno-texto hover:bg-alumno-superficie-hecha"
+                  }`}
+                >
+                  <IconoAccion nombre={opcion.valor ? "reloj" : "cerrar"} />
+                  <span>{opcion.nombre}</span>
+                  {elegida && <span>✓ Seleccionado</span>}
+                </button>
+              );
+            })}
+          </div>
+          <p role="status" aria-live="polite" className="text-lg font-bold text-alumno-texto">
+            {mensajeReloj}
+          </p>
         </section>
       </div>
 

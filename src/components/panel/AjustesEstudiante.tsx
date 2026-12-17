@@ -51,7 +51,7 @@ type Permiso =
 
 const PERMISOS: { id: Permiso; nombre: string; detalle: string }[] = [
   { id: "permiteVerSemana", nombre: "Ver su semana", detalle: "Muestra «Mi semana» en su menú" },
-  { id: "permiteCambiarColores", nombre: "Cambiar sus colores", detalle: "Puede elegir paleta y letra en «Mis colores»" },
+  { id: "permiteCambiarColores", nombre: "Cambiar sus colores", detalle: "Puede elegir paleta y letra en «Preferencias»" },
   { id: "permiteDecirComoSeSiente", nombre: "Decir cómo se siente", detalle: "Muestra «Mi estado de ánimo»" },
   { id: "permiteCrearTareas", nombre: "Crear sus propias tareas", detalle: "Puede añadir tareas a su agenda" },
 ];
@@ -229,7 +229,7 @@ function Formulario({ estudianteId }: { estudianteId: Id<"estudiantes"> }) {
                     <span aria-hidden className="text-xl">{f.icono}</span>
                     <span className="flex flex-1 flex-col text-left">
                       <span>{f.nombre}</span>
-                      <span className="text-sm font-normal">{activo ? "Activado" : "Desactivado"}</span>
+                      <span className="text-base font-normal">{activo ? "Activado" : "Desactivado"}</span>
                     </span>
                   </button>
                 );
@@ -255,7 +255,7 @@ function Formulario({ estudianteId }: { estudianteId: Id<"estudiantes"> }) {
                       aria-checked={activo}
                       aria-labelledby={`lbl-${p.id}`}
                       onClick={() => guardar({ [p.id]: !activo })}
-                      className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full border-2 transition ${
+                      className={`relative inline-flex h-12 w-20 shrink-0 items-center rounded-full border-2 transition ${
                         activo
                           ? "border-panel-primario bg-panel-primario"
                           : "border-texto-suave bg-panel-pista"
@@ -263,12 +263,12 @@ function Formulario({ estudianteId }: { estudianteId: Id<"estudiantes"> }) {
                     >
                       <span
                         aria-hidden
-                        className={`inline-block h-6 w-6 rounded-full bg-white shadow transition ${
-                          activo ? "translate-x-6" : "translate-x-0.5"
+                        className={`inline-block h-10 w-10 rounded-full bg-white shadow transition ${
+                          activo ? "translate-x-8" : "translate-x-0.5"
                         }`}
                       />
                     </button>
-                    <span aria-hidden className="w-10 text-sm font-bold text-texto-suave">
+                    <span aria-hidden className="w-12 text-lg font-bold text-texto-suave">
                       {activo ? "Sí" : "No"}
                     </span>
                   </li>
