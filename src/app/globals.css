@@ -254,3 +254,15 @@ body {
   from { transform: scale(0.55); }
   to { transform: scale(1); }
 }
+
+[data-tamano-botones="grande"] .boton-alumno {
+  min-height: max(80px, 4rem);
+}
+
+[data-tamano-botones="gigante"] .boton-alumno {
+  min-height: max(96px, 4rem);
+}
+
+[data-forma-botones="redondeada"] .boton-alumno {
+  border-radius: 9999px;
+}

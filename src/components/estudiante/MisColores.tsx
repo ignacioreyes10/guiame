@@ -1,6 +1,7 @@
 "use client";
 
 import IconoAccion from "@/components/IconoAccion";
+import PreferenciasBotones from "./PreferenciasBotones";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useMutation } from "convex/react";
@@ -205,6 +206,7 @@ export default function MisColores() {
         </section>
 
         </>}
+        <PreferenciasBotones />
         {/* GM-91 · Cuenta atrás con dos botones grandes a la vista (Sí / No),
             como las tarjetas de colores y letra, en lugar de una casilla. */}
         <section aria-labelledby="preferencias-reloj" className="flex flex-col gap-3">

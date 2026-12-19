@@ -1,3 +1,5 @@
+import { aspectoBotonesValidator } from "./lib/aspectoBotones";
+import { ASPECTO_BOTONES_PREDETERMINADO } from "../src/lib/aspectoBotones";
 import { v } from "convex/values";
 import { query, mutation, type QueryCtx, type MutationCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -43,6 +45,7 @@ const configuracionVisualFields = {
   estudianteId: v.id("estudiantes"),
   paletaColor: paletaColorValidator,
   escalaLetra: escalaLetraValidator,
+  aspectoBotones: aspectoBotonesValidator,
   mostrarCuentaAtras: v.boolean(),
   mostrarPictograma: v.boolean(),
   mostrarTexto: v.boolean(),
@@ -62,6 +65,7 @@ function aCampos(doc: Doc<"configuracionesVisuales">) {
     estudianteId: doc.estudianteId,
     paletaColor: doc.paletaColor,
     escalaLetra: doc.escalaLetra === "muy_grande" ? "grande" as const : doc.escalaLetra,
+    aspectoBotones: doc.aspectoBotones ?? ASPECTO_BOTONES_PREDETERMINADO,
     mostrarCuentaAtras: doc.mostrarCuentaAtras ?? false,
     mostrarPictograma: doc.mostrarPictograma,
     mostrarTexto: doc.mostrarTexto,
@@ -277,32 +281,48 @@ export const actualizarMisColores = mutation({
   },
 });
 
+async function guardarPreferenciaAlumno(
+  ctx: MutationCtx,
+  cambios: Partial<Pick<Doc<"configuracionesVisuales">, "mostrarCuentaAtras" | "aspectoBotones">>,
+) {
+  const estudiante = await requireSelfEstudiante(ctx);
+  const existente = await cargarConfiguracion(ctx, estudiante._id);
+  if (existente) {
+    await ctx.db.patch("configuracionesVisuales", existente._id, cambios);
+    return;
+  }
+  await ctx.db.insert("configuracionesVisuales", {
+    estudianteId: estudiante._id,
+    paletaColor: "crema",
+    escalaLetra: "normal",
+    mostrarPictograma: true,
+    mostrarTexto: true,
+    mostrarVideo: false,
+    mostrarAudio: false,
+    rangoEmociones: "basico",
+    // Conserva los permisos efectivos del alumno sin ficha previa.
+    permiteVerSemana: true,
+    permiteCambiarColores: false,
+    permiteDecirComoSeSiente: true,
+    permiteCrearTareas: false,
+    ...cambios,
+  });
+}
+
 export const actualizarMiCuentaAtras = mutation({
   args: { mostrarCuentaAtras: v.boolean() },
   returns: v.null(),
-  handler: async (ctx, { mostrarCuentaAtras }) => {
-    const estudiante = await requireSelfEstudiante(ctx);
-    const existente = await cargarConfiguracion(ctx, estudiante._id);
-    if (existente) {
-      await ctx.db.patch("configuracionesVisuales", existente._id, { mostrarCuentaAtras });
-    } else {
-      await ctx.db.insert("configuracionesVisuales", {
-        estudianteId: estudiante._id,
-        paletaColor: "crema",
-        escalaLetra: "normal",
-        mostrarCuentaAtras,
-        mostrarPictograma: true,
-        mostrarTexto: true,
-        mostrarVideo: false,
-        mostrarAudio: false,
-        rangoEmociones: "basico",
-        // Conserva los permisos efectivos del alumno sin ficha previa.
-        permiteVerSemana: true,
-        permiteCambiarColores: false,
-        permiteDecirComoSeSiente: true,
-        permiteCrearTareas: false,
-      });
-    }
+  handler: async (ctx, args) => {
+    await guardarPreferenciaAlumno(ctx, args);
+    return null;
+  },
+});
+
+export const actualizarMisBotones = mutation({
+  args: { aspectoBotones: aspectoBotonesValidator },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    await guardarPreferenciaAlumno(ctx, args);
     return null;
   },
 });

@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { useConvexAuth, useQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
+import { ASPECTO_BOTONES_PREDETERMINADO } from "@/lib/aspectoBotones";
 import { api } from "convex/_generated/api";
 
 // GM-35 · TemaProvider del alumno (HU-07, RF4.1–RF4.3).
@@ -42,6 +43,7 @@ export const TEMA_POR_DEFECTO: Omit<Tema, "cargando"> = {
   paletaColor: "crema",
   escalaLetra: "normal",
   mostrarCuentaAtras: false,
+  aspectoBotones: ASPECTO_BOTONES_PREDETERMINADO,
   mostrarPictograma: true,
   mostrarTexto: true,
   mostrarVideo: false,
@@ -104,7 +106,12 @@ export default function TemaProvider({
     <TemaContext.Provider value={tema}>
       {/* display: contents no altera el layout de quien lo use; las variables
           CSS se heredan igual por el árbol. */}
-      <div data-paleta={tema.paletaColor} className="contents">
+      <div
+        data-paleta={tema.paletaColor}
+        data-tamano-botones={soloVistaPrevia ? undefined : tema.aspectoBotones.tamano}
+        data-forma-botones={soloVistaPrevia ? undefined : tema.aspectoBotones.forma}
+        className="contents"
+      >
         {children}
       </div>
     </TemaContext.Provider>

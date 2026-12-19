@@ -83,7 +83,7 @@ export default function CelebrationOverlay({
       >
         <div className="mb-4 flex justify-start">
           <button
-            className="inline-flex min-h-16 items-center gap-3 rounded-2xl bg-alumno-primario px-6 text-xl font-bold text-alumno-sobre-primario transition hover:bg-alumno-primario-hover focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
+            className="boton-alumno inline-flex min-h-16 items-center gap-3 rounded-2xl bg-alumno-primario px-6 text-xl font-bold text-alumno-sobre-primario transition hover:bg-alumno-primario-hover focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
             onClick={onDismiss}
             ref={returnButtonRef}
             type="button"
@@ -190,7 +190,7 @@ export default function CelebrationOverlay({
                   </p>
                 </div>
                 <button
-                  className="flex min-h-14 shrink-0 items-center gap-2 rounded-xl bg-alumno-primario px-4 text-lg font-bold text-alumno-sobre-primario transition hover:bg-alumno-primario-hover focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 sm:px-5"
+                  className="boton-alumno flex min-h-14 shrink-0 items-center gap-2 rounded-xl bg-alumno-primario px-4 text-lg font-bold text-alumno-sobre-primario transition hover:bg-alumno-primario-hover focus:outline-none focus:ring-4 focus:ring-alumno-primario/20 sm:px-5"
                   onClick={onStartNext}
                   ref={startNextButtonRef}
                   type="button"
@@ -215,7 +215,7 @@ export default function CelebrationOverlay({
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             {permiteAnimo && (
               <Link
-                className="inline-flex min-h-16 items-center gap-3 rounded-2xl border-2 border-alumno-primario bg-alumno-superficie px-7 text-xl font-bold text-alumno-primario transition hover:bg-alumno-superficie-hecha focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
+                className="boton-alumno inline-flex min-h-16 items-center gap-3 rounded-2xl border-2 border-alumno-primario bg-alumno-superficie px-7 text-xl font-bold text-alumno-primario transition hover:bg-alumno-superficie-hecha focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
                 href="/hoy/animo"
                 ref={animoLinkRef}
               >

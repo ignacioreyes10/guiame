@@ -1,3 +1,4 @@
+import { aspectoBotonesValidator } from "./lib/aspectoBotones";
 import { defineSchema, defineTable } from "convex/server";
 import { authTables } from "@convex-dev/auth/server";
 import { v } from "convex/values";
@@ -204,6 +205,7 @@ export default defineSchema({
       v.literal("muy_grande"), // Configuraciones anteriores.
       v.literal("pequena"),
     ),
+    aspectoBotones: v.optional(aspectoBotonesValidator),
     mostrarCuentaAtras: v.optional(v.boolean()),
     mostrarPictograma: v.boolean(),
     mostrarTexto: v.boolean(),
