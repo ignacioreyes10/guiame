@@ -305,7 +305,7 @@ export default function AgendaSemana({
       <header className="mb-4 flex shrink-0 items-center justify-between gap-4">
         <button
           aria-label="Ver la semana anterior"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-alumno-borde bg-alumno-superficie text-alumno-texto transition hover:border-alumno-primario focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
+          className="boton-alumno flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-alumno-borde bg-alumno-superficie text-alumno-texto transition hover:border-alumno-primario focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
           onClick={() => setLunes((current) => cambiarDia(current, -7))}
           type="button"
         >
@@ -337,7 +337,7 @@ export default function AgendaSemana({
 
         <button
           aria-label="Ver la semana siguiente"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-alumno-borde bg-alumno-superficie text-alumno-texto transition hover:border-alumno-primario focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
+          className="boton-alumno flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-alumno-borde bg-alumno-superficie text-alumno-texto transition hover:border-alumno-primario focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
           onClick={() => setLunes((current) => cambiarDia(current, 7))}
           type="button"
         >

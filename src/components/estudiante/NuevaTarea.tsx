@@ -119,7 +119,7 @@ export default function NuevaTarea({
           {pictogramas?.length === 0 && <p>No hay pictogramas disponibles.</p>}
           {!!pictogramas?.length && (
             <button type="button" aria-expanded={verCatalogo}
-              className="flex min-h-16 w-fit items-center gap-2 rounded-xl border-2 border-alumno-primario px-4 text-xl font-bold text-alumno-primario"
+              className="boton-alumno flex min-h-16 w-fit items-center gap-2 rounded-xl border-2 border-alumno-primario px-4 text-xl font-bold text-alumno-primario"
               onClick={() => setVerCatalogo(!verCatalogo)}>
               <IconoAccion nombre="buscar" />
               {verCatalogo ? "Ver sugerencias" : "Ver todos los pictogramas"}
@@ -165,7 +165,7 @@ export default function NuevaTarea({
         <button
           type="submit"
           disabled={guardando || !pictogramas?.length}
-          className="flex min-h-16 items-center gap-2 rounded-xl bg-alumno-primario px-6 text-xl font-bold text-alumno-sobre-primario disabled:opacity-50"
+          className="boton-alumno flex min-h-16 items-center gap-2 rounded-xl bg-alumno-primario px-6 text-xl font-bold text-alumno-sobre-primario disabled:opacity-50"
         >
           <IconoAccion nombre="guardar" />
           {guardando ? "Guardando…" : "Guardar tarea"}
@@ -174,7 +174,7 @@ export default function NuevaTarea({
           type="button"
           disabled={guardando}
           onClick={onCancelar}
-          className="flex min-h-16 items-center gap-2 rounded-xl border-2 border-alumno-borde-campo px-6 text-xl font-bold"
+          className="boton-alumno flex min-h-16 items-center gap-2 rounded-xl border-2 border-alumno-borde-campo px-6 text-xl font-bold"
         >
           <IconoAccion nombre="cerrar" /> Cancelar
         </button>

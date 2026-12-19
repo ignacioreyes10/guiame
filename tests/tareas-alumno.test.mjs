@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { registrar, miEstado } from "../convex/estadosEmocionales.ts";
-import { actualizarMiCuentaAtras, miConfiguracion } from "../convex/configuracionesVisuales.ts";
+import { actualizarMiCuentaAtras, actualizarMisBotones, miConfiguracion } from "../convex/configuracionesVisuales.ts";
 import { sugerirPictogramas } from "../src/components/estudiante/sugerirPictogramas.ts";
 import { modificar } from "../convex/actividades.ts";
 import { asignar, miAgenda, obtenerDetalle } from "../convex/realizaciones.ts";
@@ -307,4 +307,20 @@ test("gym y gimnasio ofrecen pictogramas de ejercicio del catálogo", () => {
   assert.deepEqual(sugerirPictogramas(catalogo, "Ir al gym"), opciones);
   assert.deepEqual(sugerirPictogramas(catalogo, "Gimnasio"), opciones);
   assert.deepEqual(sugerirPictogramas(catalogo, "Sin coincidencias"), []);
+});
+
+test("el aspecto de los botones es individual y conserva los permisos existentes", async (t) => {
+  const { contexto, datos } = preparar(t);
+  const ctx = contexto("alumna");
+  const aspectoBotones = { tamano: "gigante", forma: "redondeada" };
+
+  assert.deepEqual((await miConfiguracion._handler(ctx, {})).aspectoBotones, {
+    tamano: "normal",
+    forma: "actual",
+  });
+  await actualizarMisBotones._handler(ctx, { aspectoBotones });
+  assert.deepEqual((await miConfiguracion._handler(ctx, {})).aspectoBotones, aspectoBotones);
+  assert.equal(datos.configuracionesVisuales[0].permiteCrearTareas, true);
+  assert.equal(datos.configuracionesVisuales[1].aspectoBotones, undefined);
+  await assert.rejects(actualizarMisBotones._handler(contexto("tutor"), { aspectoBotones }));
 });

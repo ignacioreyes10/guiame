@@ -117,7 +117,7 @@ export default function StudentSidebar() {
                 <Link
                   aria-label={item.label}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl border-l-4 px-0.5 py-2 text-center text-xs sm:min-h-[92px] sm:gap-2 sm:px-2 sm:py-3 sm:text-lg font-bold leading-tight transition-colors ${
+                  className={`boton-alumno flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl border-l-4 px-0.5 py-2 text-center text-xs sm:min-h-[92px] sm:gap-2 sm:px-2 sm:py-3 sm:text-lg font-bold leading-tight transition-colors ${
                     active
                       ? "border-alumno-acento bg-alumno-primario text-alumno-sobre-primario"
                       : "border-transparent text-alumno-texto-secundario hover:bg-alumno-superficie-hecha"
@@ -143,7 +143,7 @@ export default function StudentSidebar() {
           CEE Fundación Purísima Concepción
         </p>
         <button
-          className="flex min-h-16 w-full items-center justify-center gap-2 rounded-2xl border-2 border-alumno-borde-campo px-2 text-base font-bold sm:text-lg text-alumno-texto-secundario transition-colors hover:bg-alumno-superficie-hecha focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
+          className="boton-alumno flex min-h-16 w-full items-center justify-center gap-2 rounded-2xl border-2 border-alumno-borde-campo px-2 text-base font-bold sm:text-lg text-alumno-texto-secundario transition-colors hover:bg-alumno-superficie-hecha focus:outline-none focus:ring-4 focus:ring-alumno-primario/20"
           onClick={cerrarSesion}
           type="button"
         >
